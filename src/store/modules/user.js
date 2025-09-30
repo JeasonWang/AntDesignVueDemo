@@ -37,11 +37,14 @@ const user = {
   actions: {
     // 登录
     Login ({ commit }, userInfo) {
+      console.log(userInfo)
       return new Promise((resolve, reject) => {
         login(userInfo).then(response => {
-          const result = response.result
+          console.log(response)
+          const result = response.data
           storage.set(ACCESS_TOKEN, result.token, new Date().getTime() + 7 * 24 * 60 * 60 * 1000)
           commit('SET_TOKEN', result.token)
+          console.log('SET_TOKEN:' + result.token)
           resolve()
         }).catch(error => {
           reject(error)
@@ -54,7 +57,9 @@ const user = {
       return new Promise((resolve, reject) => {
         // 请求后端获取用户信息 /api/user/info
         getInfo().then(response => {
-          const { result } = response
+          const result = response.data
+          console.log('result', result)
+          console.log(result.role.permissions.length)
           if (result.role && result.role.permissions.length > 0) {
             const role = { ...result.role }
             role.permissions = result.role.permissions.map(permission => {
@@ -67,7 +72,8 @@ const user = {
             role.permissionList = role.permissions.map(permission => { return permission.permissionId })
             // 覆盖响应体的 role, 供下游使用
             result.role = role
-
+            console.log('role', role)
+            console.log('role.permissionList', role.permissionList)
             commit('SET_ROLES', role)
             commit('SET_INFO', result)
             commit('SET_NAME', { name: result.name, welcome: welcome() })

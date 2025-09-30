@@ -10,7 +10,7 @@ import cloneDeep from 'lodash.clonedeep'
  */
 function hasPermission (permission, route) {
   if (route.meta && route.meta.permission) {
-    console.log('hasPermission', permission)
+    console.log('route', route, 'hasPermission', permission)
     if (permission === undefined) {
       return false
     }
@@ -18,9 +18,11 @@ function hasPermission (permission, route) {
     for (let i = 0, len = permission.length; i < len; i++) {
       flag = route.meta.permission.includes(permission[i])
       if (flag) {
+        console.log('有权限', route)
         return true
       }
     }
+    console.log('没权限', route)
     return false
   }
   return true
@@ -68,6 +70,7 @@ const permission = {
   },
   actions: {
     GenerateRoutes ({ commit }, data) {
+      console.log('static GenerateRoutes', data)
       return new Promise(resolve => {
         const { role } = data
         const routerMap = cloneDeep(asyncRouterMap)

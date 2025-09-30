@@ -2,6 +2,7 @@ export default {
   'user.login.userName': 'userName',
   'user.login.password': 'password',
   'user.login.username.placeholder': 'Account: admin',
+  'user.login.code': 'code: code',
   'user.login.password.placeholder': 'password: admin or ant.design',
   'user.login.message-invalid-credentials':
     'Invalid username or password（admin/ant.design）',
@@ -30,6 +31,7 @@ export default {
   'user.email.required': 'Please enter your email!',
   'user.email.wrong-format': 'The email address is in the wrong format!',
   'user.userName.required': 'Please enter account name or email address',
+  'user.code.required': 'Please enter code',
   'user.password.required': 'Please enter your password!',
   'user.password.twice.msg': 'The passwords entered twice do not match!',
   'user.password.strength.msg':
